@@ -31,7 +31,7 @@ async function checkOrga() {
     const { data, error } = await client
         .from("profile")
         .select("orga")
-        .eq("uid", user.id)
+        .eq("user_id", user.id)
         .single();
 
     if (error) {
