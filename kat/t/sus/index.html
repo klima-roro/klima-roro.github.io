@@ -162,7 +162,7 @@ async function loginCheck() {
     const { data, error } = await client
         .from("profile")
         .select("orga")
-        .eq("uid", user.id)
+        .eq("user_id", user.id)
         .single();
 
     if (error) {
@@ -429,7 +429,7 @@ editBtn.onclick = async () => {
     const { data: profileData, error } = await client
         .from("profile")
         .select("edit")
-        .eq("uid", user.id)
+        .eq("user_id", user.id)
         .single();
 
     if (error) {
@@ -687,7 +687,7 @@ async function askForLogs() {
 
     const { data: profile, error: profileError } = await client
         .from("profile")
-        .select("uid, name");
+        .select("user_id, name");
 
     if (profileError) {
         console.error(profileError);
@@ -697,7 +697,7 @@ async function askForLogs() {
 
     const namen = {};
     profile.forEach(person => {
-        namen[person.uid] = person.name;
+        namen[person.user_id] = person.name;
     });
 
 
