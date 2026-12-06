@@ -324,18 +324,31 @@ async function ladeKlasse() {
 
     schueler.forEach(s => {
         const tr = document.createElement("tr");
-        const projekt = projektMap[s.zugeordnet];
+        const projekt = projektMap[String(s.zugeordnet)];
+
+        const projektText = projekt
+            ? `${projekt.id} - ${projekt.titel}`
+            : s.zugeordnet
+                ? `Projekt ${s.zugeordnet}`
+                : "-";
+
+        const ortZeit = projekt
+            ? `${projekt.ort ?? ""} / ${formatZeit(projekt.startzeit)}-${formatZeit(projekt.endzeit)} Uhr`
+            : "-";
+
         tr.innerHTML = `
             <td>${s.id}</td>
             <td>${s.name}</td>
-            <td class="mail" data-mail="${s.mail}">${s.mail}</td>
-            <td>${projekt.id} - ${projekt.titel}</td>
-            <td>${projekt.ort} / ${projekt ? `${formatZeit(projekt.startzeit)}-${formatZeit(projekt.endzeit)}` : ""} Uhr</td>
-        `
+            <td class="mail" data-mail="${s.mail ?? ""}">${s.mail ?? ""}</td>
+            <td>${projektText}</td>
+            <td>${ortZeit}</td>
+        `;
+
         tbody.appendChild(tr);
-        
+
         const zelle = tr.querySelector(".mail");
         zelle.style.cursor = "pointer";
+
         zelle.addEventListener("click", async () => {
             const mail = zelle.dataset.mail;
             if (!mail) return;
