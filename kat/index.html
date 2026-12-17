@@ -35,6 +35,7 @@
 
         #loginDiv input {
             width: 98%;
+            height: 1.5rem;
             background-color: var(--innerBgColor);
             color: white;
             border: none;
@@ -45,31 +46,39 @@
         #loginDiv input:nth-of-type(1) {
             margin-bottom: 30px;
         }
-        
-        #loginDiv > div {
+
+        #loginDiv > div:first-of-type {
+            position: absolute;
+            width: 86%;
             display: flex;
+        }
+        
+       #loginDiv > div:last-child {
+            display: flex;
+            height: 100px;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
         }
 
         #showPW, #showNeuesPw {
-            display: inline;
             height: 2rem;
             width: auto;
             opacity: 0.5;
-            margin-left: -50px;
-            margin-top: -10px;
             cursor: pointer;
-        }
-
-        #showNeuesPw {
-            margin-bottom: -10px;
-            margin-top: auto;
+            position: absolute;
+            right: 20px;
+            top: -8px;
         }
 
         #authStatus {
             width: 46%;
+            max-width: 38%;
             position: absolute;
             bottom: 30px;
             left: 30px;
+            margin: 0;
         }
 
         #loginDiv button {
@@ -209,28 +218,55 @@
         #pwReset button:hover {
             background-color: #85b1f2;
         }
+
+        #pwReset div {
+            position: relative;
+        }
+
+        #showNeuesPw {
+            margin-bottom: -10px;
+            margin-top: auto;
+            position: absolute;
+            right: 20px;
+            top: 2px;
+        }
         
         @media (max-width: 768px) {
+            h1 {
+                max-width: 95%;
+                overflow-wrap: break-word;
+            }
+
+            main {
+                width: 90%;
+            }
+
             main > div {
                 display: block;
+                width: 100%;
             }
             
-            #loginDiv, #nav2 {
-                width: 82%;
+            #loginDiv {
+                width: 80%;
             }
             
             #loginDiv {
                 height: 200px;
             }
+
+            #loginDiv > div:first-of-type {
+                width: 80%;
+            }
             
             #loginDiv > div:nth-of-type(2) {
                 display: block;
-                height: 50px
+                height: 110px
             }
             
             #authStatus {
                 width: 100%;
-                bottom: 65px;
+                max-width: 100%;
+                top: 0;
             }
             
             #loginDiv button {
@@ -241,6 +277,7 @@
             #nav2 {
                 margin-left: 0;
                 margin-top: 30px;
+                width: 100%;
             }
             
             #openPwReset {
@@ -310,7 +347,11 @@
         <div id="pwReset">
             <h1>Passwort ändern</h1>
             <p>aktuelles Kennwort:</p><input type="password" id="altesPW">
-            <p>neues Kennwort:</p><input type="password" id="neuesPW"><img id="showNeuesPw" src="b/view.png" title="Passwort einblenden">
+            <p>neues Kennwort:</p>
+            <div>
+                <input type="password" id="neuesPW">
+                <img id="showNeuesPw" src="b/view.png" title="Passwort einblenden">
+            </div>
             <button id="submitNeuesPW">Speichern</button>
         </div>
     </div>
